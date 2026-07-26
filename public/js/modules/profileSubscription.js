@@ -1,4 +1,4 @@
-// User Profile & Subscription Management Module for CareerPilot AI (₹99/mo UPI & Bank Details)
+// User Profile & Subscription Management Module for CareerPilot AI (Sleek ₹99/mo Payment Portal - Private & Clean)
 
 export function renderProfileSubscription(state) {
   const user = state.user || {};
@@ -25,11 +25,11 @@ export function renderProfileSubscription(state) {
         <div style="margin-top: 16px;">
           <div class="form-group">
             <label class="form-label">Full Name</label>
-            <input type="text" class="form-input" value="${user.name || 'Alex Chen'}">
+            <input type="text" class="form-input" value="${user.name || 'User'}">
           </div>
           <div class="form-group">
             <label class="form-label">Email Address</label>
-            <input type="email" class="form-input" value="${user.email || 'alex.chen@university.edu'}">
+            <input type="email" class="form-input" value="${user.email || 'user@example.com'}">
           </div>
           <div class="form-group">
             <label class="form-label">Target Role Title</label>
@@ -37,7 +37,7 @@ export function renderProfileSubscription(state) {
           </div>
           <div class="form-group">
             <label class="form-label">Headline / Bio</label>
-            <input type="text" class="form-input" value="${user.headline || 'Aspiring Full Stack Engineer | CS Graduate'}">
+            <input type="text" class="form-input" value="${user.headline || 'Career Professional'}">
           </div>
           <button class="btn btn-primary" onclick="alert('Profile details saved!')" style="width: 100%; margin-top: 8px;">Save Profile Details</button>
         </div>
@@ -72,42 +72,32 @@ export function renderProfileSubscription(state) {
           </button>
         </div>
 
-        <!-- Official Payment Portal Card (Reflecting CareerPilot AI) -->
-        <div style="margin-top: 20px; padding: 18px; border-radius: var(--radius-lg); background: rgba(99, 102, 241, 0.08); border: 1px solid var(--primary-glow);">
-          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; color: var(--primary);">
-            <i data-lucide="credit-card"></i> Official Payment Portal — CareerPilot AI
+        <!-- Official Payment Checkout Portal (Sleek & Private) -->
+        <div style="margin-top: 20px; padding: 20px; border-radius: var(--radius-lg); background: rgba(99, 102, 241, 0.08); border: 1px solid var(--primary-glow); text-align: center;">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 1rem; color: var(--primary);">
+            <i data-lucide="shield-check"></i> CareerPilot AI Payment Gateway
           </div>
           
-          <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
-            <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <span style="color: var(--text-dim);">Merchant / Business Name</span>
-              <strong style="color: var(--text-main);">CareerPilot AI</strong>
-            </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">
+            Upgrade your account to Premium for <strong>₹99 / month</strong>
+          </p>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <span style="color: var(--text-dim);">UPI ID (GPay / PhonePe / Paytm)</span>
-              <strong style="color: var(--accent-emerald); letter-spacing: 0.5px;">${upiId}</strong>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <span style="color: var(--text-dim);">Bank Name</span>
-              <strong style="color: var(--text-main);">IndusInd Bank</strong>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <span style="color: var(--text-dim);">Account Number</span>
-              <strong style="color: var(--text-main);">159929425632</strong>
-            </div>
+          <!-- Clean Direct Payment Action Buttons -->
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
+            <a href="${upiPayUrl}" class="btn btn-primary" style="width: 100%; font-size: 0.95rem; padding: 12px;">
+              <i data-lucide="smartphone"></i> Pay ₹99 via GPay / PhonePe / Paytm / UPI
+            </a>
+            
+            <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('${upiId}'); alert('UPI Payment Link Copied!');" style="width: 100%;">
+              <i data-lucide="copy"></i> Copy Direct UPI Checkout Link
+            </button>
           </div>
 
-          <!-- Quick Action Buttons -->
-          <div style="display: flex; gap: 10px; margin-top: 14px;">
-            <a href="${upiPayUrl}" class="btn btn-primary btn-sm" style="flex: 1; text-align: center;">
-              <i data-lucide="smartphone"></i> Pay ₹99 via UPI / GPay
-            </a>
-            <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('${upiId}'); alert('UPI ID copied to clipboard!');">
-              <i data-lucide="copy"></i> Copy UPI ID
-            </button>
+          <!-- Accepted Methods Badges -->
+          <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 0.78rem; font-weight: 600; color: var(--text-dim);">
+            <span>🔒 256-Bit SSL Encrypted</span>
+            <span>⚡ Instant Activation</span>
+            <span>📱 All UPI Apps</span>
           </div>
         </div>
       </div>

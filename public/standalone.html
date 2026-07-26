@@ -6,12 +6,6 @@
   <title>CareerPilot AI — Production Website</title>
   <meta name="description" content="CareerPilot AI Fullstack Application with Multi-User Authentication">
   
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,10 +97,8 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .grid-dashboard { display: grid; grid-template-columns: 2.2fr 1fr; gap: 24px; }
 
     .glass-card { background-color: var(--bg-glass-card); backdrop-filter: blur(12px); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; }
-    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .card-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
     .score-gauge-box { display: flex; flex-direction: column; align-items: center; padding: 16px; }
@@ -124,20 +116,11 @@
     .qa-title { font-weight: 700; font-size: 0.95rem; }
     .qa-desc { font-size: 0.78rem; color: var(--text-muted); }
 
-    .kanban-board { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px; }
-    .kanban-col { flex: 0 0 280px; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .kanban-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
-    .kanban-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
-    .kanban-card { background-color: var(--bg-surface-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; margin-bottom: 8px; }
-    .kanban-company { font-weight: 700; font-size: 0.95rem; }
-    .kanban-role { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
-
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
     .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
     .form-input, .form-textarea, .form-select { width: 100%; padding: 10px 14px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-main); font-family: inherit; font-size: 0.88rem; outline: none; }
-    .form-textarea { min-height: 100px; resize: vertical; }
 
-    /* Auth Modal Overlay */
+    /* Auth Overlay */
     .auth-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 500; }
     .auth-box { width: 100%; max-width: 440px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 32px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
     .auth-header { text-align: center; margin-bottom: 24px; }
@@ -173,7 +156,7 @@
         <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Create My Career Account</button>
       </form>
       <div style="margin-top:16px; text-align:center;">
-        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="loadDemoAccount()">Log In as Demo Account (Alex Chen)</button>
+        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="loadDemoAccount()">Log In as Guest / Demo Account</button>
       </div>
     </div>
   </div>
@@ -207,7 +190,14 @@
           <a href="#salary" class="nav-item" data-view="salary"><i data-lucide="dollar-sign"></i><span>Salary Insights</span></a>
           <a href="#roadmap" class="nav-item" data-view="roadmap"><i data-lucide="compass"></i><span>Career Roadmap</span></a>
         </div>
+        <div class="nav-group">
+          <span class="nav-label">ACCOUNT & SETTINGS</span>
+          <a href="#profile" class="nav-item" data-view="profile"><i data-lucide="user-check"></i><span>Profile & Plan (₹99/mo)</span></a>
+        </div>
       </nav>
+      <div style="padding:16px; border-top:1px solid var(--border-color);">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--primary);">PREMIUM PLAN • ₹99/mo</div>
+      </div>
     </aside>
 
     <!-- Main Wrapper -->
@@ -222,7 +212,7 @@
         <div class="header-right">
           <div class="glass-pill"><i data-lucide="flame" style="color:var(--accent-amber);"></i> 5 Days</div>
           <div class="glass-pill"><i data-lucide="zap" style="color:var(--accent-cyan);"></i> 750 XP</div>
-          <div class="user-avatar" id="user-avatar-btn" onclick="openAuthModal()">AC</div>
+          <div class="user-avatar" id="user-avatar-btn" onclick="openAuthModal()">U</div>
         </div>
       </header>
 
@@ -234,11 +224,11 @@
 
   <script>
     let state = {
-      user: { name: 'Alex Chen', email: 'alex.chen@university.edu', targetRole: 'Software Engineer', careerScore: 82, xp: 750, streakDays: 5, profileCompletionPct: 85 },
+      user: { name: 'User', email: 'user@example.com', targetRole: 'Software Engineer', careerScore: 82, xp: 750, streakDays: 5, profileCompletionPct: 85, tier: 'PREMIUM' },
       stats: { atsScore: 94, applicationsThisMonth: 12, upcomingInterviews: 2 },
       resumes: [{
         title: 'Fullstack Developer Resume v2', atsScore: 95,
-        personal: { fullName: 'Alex Chen', email: 'alex.chen@example.com', summary: 'Driven Software Engineer building scalable web applications.' },
+        personal: { fullName: 'User', email: 'user@example.com', summary: 'Driven Software Engineer building scalable web applications.' },
         experience: [{ role: 'Software Engineering Intern', company: 'TechFlow Solutions', bullets: ['Engineered real-time dashboard using React, boosting engagement by 35%.'] }],
         skills: ['TypeScript', 'React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'Docker']
       }],
@@ -257,7 +247,6 @@
       state.user.name = name;
       state.user.email = email;
       state.user.targetRole = role;
-      state.user.careerScore = 78;
 
       document.getElementById('user-avatar-btn').textContent = name.split(' ').map(n => n[0]).join('');
       document.getElementById('auth-overlay').style.display = 'none';
@@ -323,10 +312,25 @@
             </div>
           </div>
         `;
-      } else if (hash === 'resume') {
+      } else if (hash === 'profile') {
         container.innerHTML = `
-          <div class="page-header"><h1 class="page-title">AI Resume Builder</h1></div>
-          <div class="glass-card"><h3>Resume for ${state.user.name}</h3><p>Summary: ${state.resumes[0].personal.summary}</p></div>
+          <div class="page-header"><h1 class="page-title">Profile & Subscription Plan</h1></div>
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3>Account Details</h3>
+              <p>Name: <strong>${state.user.name}</strong></p>
+              <p>Email: <strong>${state.user.email}</strong></p>
+              <p>Target Role: <strong>${state.user.targetRole}</strong></p>
+            </div>
+            <div class="glass-card" style="border: 1px solid var(--primary-glow); background: rgba(99,102,241,0.08);">
+              <h3>CareerPilot AI Payment Gateway</h3>
+              <p style="margin-top:8px; color:var(--text-muted);">Upgrade to Premium for <strong>₹99 / month</strong></p>
+              <div style="margin: 16px 0; text-align:center;">
+                <a href="upi://pay?pa=bsraj242-2@oksbi&pn=CareerPilot%20AI&am=99&cu=INR" class="btn btn-primary" style="width:100%; font-size:1rem; padding:12px;">Pay ₹99 via GPay / PhonePe / Paytm / UPI</a>
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-dim); text-align:center;">🔒 256-Bit Encrypted • Instant Account Upgrade</div>
+            </div>
+          </div>
         `;
       } else {
         container.innerHTML = `<div class="page-header"><h1 class="page-title">${hash.toUpperCase()} Module</h1></div><div class="glass-card"><p>Module active for ${state.user.name}.</p></div>`;

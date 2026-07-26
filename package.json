@@ -25,8 +25,5 @@
     "saas"
   ],
   "author": "Antigravity AI",
-  "license": "MIT",
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
-  }
+  "license": "MIT"
 }
