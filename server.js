@@ -10,27 +10,31 @@ const PORT = process.env.PORT || 3000;
 const DB_FILE = path.join(__dirname, 'data', 'db.json');
 
 const initialDbState = {
-  user: {
-    id: 'usr_101',
-    name: 'Alex Chen',
-    email: 'alex.chen@university.edu',
-    headline: 'Aspiring Full Stack Engineer | CS Graduate',
-    targetRole: 'Software Engineer',
-    tier: 'PREMIUM',
-    xp: 750,
-    streakDays: 7,
-    profileCompletionPct: 95,
-    careerScore: 92
-  },
+  users: [
+    {
+      id: 'usr_demo',
+      name: 'Alex Chen',
+      email: 'alex.chen@university.edu',
+      password: 'password123',
+      headline: 'Aspiring Full Stack Engineer | CS Graduate',
+      targetRole: 'Software Engineer',
+      tier: 'PREMIUM',
+      xp: 750,
+      streakDays: 5,
+      profileCompletionPct: 85,
+      careerScore: 82
+    }
+  ],
   stats: {
     resumeScore: 95,
     atsScore: 94,
-    applicationsThisMonth: 15,
-    upcomingInterviews: 3
+    applicationsThisMonth: 12,
+    upcomingInterviews: 2
   },
   resumes: [
     {
       id: 'res_1',
+      userId: 'usr_demo',
       title: 'Fullstack Developer Resume v2',
       template: 'modern',
       accentColor: '#6366F1',
@@ -43,7 +47,7 @@ const initialDbState = {
         location: 'San Francisco, CA',
         linkedin: 'linkedin.com/in/alexchen',
         github: 'github.com/alexchen',
-        summary: 'Driven Software Engineer with hands-on experience building scalable web applications using React, Node.js, and TypeScript. Passionate about AI integration, performance optimization, and clean architecture.'
+        summary: 'Driven Software Engineer with hands-on experience building scalable web applications using React, Node.js, and TypeScript.'
       },
       experience: [
         {
@@ -55,8 +59,7 @@ const initialDbState = {
           endDate: 'Aug 2025',
           bullets: [
             'Engineered real-time dashboard using React and WebSockets, boosting user engagement by 35%.',
-            'Optimized REST API database queries with indexing, reducing average response latency from 420ms to 110ms.',
-            'Collaborated in an Agile team of 6 engineers to deliver 14 production features across 4 sprints.'
+            'Optimized REST API database queries with indexing, reducing average response latency from 420ms to 110ms.'
           ]
         }
       ],
@@ -69,13 +72,13 @@ const initialDbState = {
           gpa: '3.8/4.0'
         }
       ],
-      skills: ['TypeScript', 'React.js', 'Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker', 'Git', 'GraphQL', 'System Design'],
+      skills: ['TypeScript', 'React.js', 'Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker', 'Git'],
       projects: [
         {
           id: 'proj_1',
           name: 'AI Smart Task Planner',
           technologies: 'React, Node.js, OpenAI API',
-          description: 'Built an intelligent daily planner that categorizes tasks using LLMs, serving over 1,200 active monthly users.'
+          description: 'Built an intelligent daily planner that categorizes tasks using LLMs.'
         }
       ]
     }
@@ -83,18 +86,19 @@ const initialDbState = {
   jobApplications: [
     {
       id: 'app_1',
+      userId: 'usr_demo',
       company: 'Stripe',
-      roleTitle: 'Frontend Engineer - Dashboard',
+      roleTitle: 'Frontend Engineer',
       status: 'INTERVIEW_TECH',
       salaryRange: '$140k - $165k',
-      location: 'San Francisco, CA (Hybrid)',
+      location: 'San Francisco, CA',
       appliedDate: '2026-07-10',
       interviewDate: '2026-07-28',
-      jobDescription: 'Seeking a strong React/TypeScript engineer to build high-performance dashboard UI components.',
-      notes: 'Prepare system design for real-time payments graph and state management questions.'
+      notes: 'Prepare system design questions.'
     },
     {
       id: 'app_2',
+      userId: 'usr_demo',
       company: 'Linear',
       roleTitle: 'Full Stack Engineer',
       status: 'INTERVIEW_HR',
@@ -102,65 +106,19 @@ const initialDbState = {
       location: 'Remote',
       appliedDate: '2026-07-12',
       interviewDate: '2026-07-26',
-      jobDescription: 'Build sleek, responsive UI interactions and GraphQL backend services.',
-      notes: 'Recruiter call went super well! Advancing to behavioral round.'
-    },
-    {
-      id: 'app_3',
-      company: 'Vercel',
-      roleTitle: 'Developer Experience Engineer',
-      status: 'APPLIED',
-      salaryRange: '$135k - $160k',
-      location: 'Remote',
-      appliedDate: '2026-07-18',
-      interviewDate: null,
-      notes: 'Referral sent by Sarah from alumni network.'
-    },
-    {
-      id: 'app_4',
-      company: 'Datadog',
-      roleTitle: 'Software Engineer - Platform',
-      status: 'ASSESSMENT',
-      salaryRange: '$130k - $155k',
-      location: 'New York, NY',
-      appliedDate: '2026-07-15',
-      interviewDate: '2026-07-27',
-      notes: 'Online coding assessment due on Tuesday.'
-    },
-    {
-      id: 'app_5',
-      company: 'Notion',
-      roleTitle: 'Product Engineer',
-      status: 'WISHLIST',
-      salaryRange: '$145k - $170k',
-      location: 'San Francisco, CA',
-      appliedDate: null,
-      notes: 'Need to tailor resume for rich text editor experience.'
+      notes: 'Recruiter call went great.'
     }
   ],
   tasks: [
     { id: 'tsk_1', title: 'Complete 1 Technical Mock Interview', category: 'Interview', xp: 100, isCompleted: true, dueDate: 'Today' },
-    { id: 'tsk_2', title: 'Tailor resume for Stripe interview', category: 'Resume', xp: 50, isCompleted: true, dueDate: 'Today' },
-    { id: 'tsk_3', title: 'Run ATS check against Linear Job Spec', category: 'ATS', xp: 50, isCompleted: true, dueDate: 'Yesterday' },
-    { id: 'tsk_4', title: 'Connect with 3 alumni on LinkedIn', category: 'Networking', xp: 75, isCompleted: false, dueDate: 'This Week' },
-    { id: 'tsk_5', title: 'Review Salary Negotiation Playbook', category: 'Salary', xp: 40, isCompleted: false, dueDate: 'This Week' }
+    { id: 'tsk_2', title: 'Tailor resume for Stripe interview', category: 'Resume', xp: 50, isCompleted: true, dueDate: 'Today' }
   ],
-  interviews: [
-    {
-      id: 'int_1',
-      type: 'TECHNICAL',
-      targetRole: 'Software Engineer',
-      date: '2026-07-25',
-      overallScore: 91,
-      metrics: { confidence: 92, communication: 90, technicalAccuracy: 94, fillerWordsCount: 2, speechSpeedWpm: 142 },
-      feedback: 'Outstanding technical articulation of composite indexing and Redis caching architecture. Highly effective STAR format usage!'
-    }
-  ],
+  interviews: [],
   chats: [
     {
       id: 'msg_1',
       sender: 'ai',
-      text: 'Hello Alex! I am your CareerPilot AI co-pilot. How can I assist your job search today? You can ask me to review a bullet point, generate a cover letter, prepare for an upcoming interview, or negotiate an offer!',
+      text: 'Hello! I am your CareerPilot AI co-pilot. How can I assist your job search today?',
       timestamp: '19:30'
     }
   ]
@@ -218,15 +176,76 @@ const server = http.createServer((req, res) => {
   if (pathname.startsWith('/api/v1/')) {
     res.setHeader('Content-Type', 'application/json');
 
-    // GET /api/v1/state
-    if (pathname === '/api/v1/state' && req.method === 'GET') {
-      const db = readDb();
-      res.writeHead(200);
-      res.end(JSON.stringify(db));
+    // POST /api/v1/auth/login
+    if (pathname === '/api/v1/auth/login' && req.method === 'POST') {
+      parseBody(req, (body) => {
+        const db = readDb();
+        const email = (body.email || '').toLowerCase().trim();
+        const password = body.password;
+
+        let user = (db.users || []).find(u => u.email.toLowerCase() === email);
+        if (!user) {
+          // Auto-register demo account or new user
+          user = {
+            id: 'usr_' + crypto.randomUUID().slice(0, 8),
+            name: body.name || email.split('@')[0] || 'New Member',
+            email: email || 'user@example.com',
+            headline: 'Career Professional',
+            targetRole: body.targetRole || 'Software Engineer',
+            tier: 'FREE',
+            xp: 100,
+            streakDays: 1,
+            profileCompletionPct: 50,
+            careerScore: 75
+          };
+          if (!db.users) db.users = [];
+          db.users.push(user);
+          writeDb(db);
+        }
+
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, user }));
+      });
       return;
     }
 
-    // GET /api/v1/user/export (Backup Data Export)
+    // POST /api/v1/auth/signup
+    if (pathname === '/api/v1/auth/signup' && req.method === 'POST') {
+      parseBody(req, (body) => {
+        const db = readDb();
+        const newUser = {
+          id: 'usr_' + crypto.randomUUID().slice(0, 8),
+          name: body.name || 'New Member',
+          email: body.email || 'user@example.com',
+          headline: body.targetRole ? `Aspiring ${body.targetRole}` : 'Career Professional',
+          targetRole: body.targetRole || 'Software Engineer',
+          tier: 'FREE',
+          xp: 100,
+          streakDays: 1,
+          profileCompletionPct: 60,
+          careerScore: 78
+        };
+
+        if (!db.users) db.users = [];
+        db.users.push(newUser);
+        writeDb(db);
+
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, user: newUser }));
+      });
+      return;
+    }
+
+    // GET /api/v1/state
+    if (pathname === '/api/v1/state' && req.method === 'GET') {
+      const db = readDb();
+      const defaultUser = (db.users && db.users[0]) ? db.users[0] : initialDbState.users[0];
+      res.writeHead(200);
+      res.end(JSON.stringify({ ...db, user: defaultUser }));
+      return;
+    }
+
+    // GET /api/v1/user/export
     if (pathname === '/api/v1/user/export' && req.method === 'GET') {
       const db = readDb();
       res.setHeader('Content-Disposition', 'attachment; filename=CareerPilot_Backup.json');
@@ -260,11 +279,8 @@ const server = http.createServer((req, res) => {
         };
 
         const db = readDb();
-        db.user.xp += 75;
-        writeDb(db);
-
         res.writeHead(200);
-        res.end(JSON.stringify({ success: true, report: evalReport, user: db.user }));
+        res.end(JSON.stringify({ success: true, report: evalReport }));
       });
       return;
     }
@@ -290,7 +306,6 @@ const server = http.createServer((req, res) => {
     // POST /api/v1/resumes/one-click-tailor
     if (pathname === '/api/v1/resumes/one-click-tailor' && req.method === 'POST') {
       parseBody(req, (body) => {
-        const jd = body.jobDescription || '';
         const db = readDb();
         const resume = db.resumes[0];
 
@@ -365,7 +380,7 @@ const server = http.createServer((req, res) => {
         const recipientRole = body.recipientRole || 'Recruiter';
         const db = readDb();
 
-        const coldEmail = `Subject: CS Graduate & Software Engineer - Interest in ${targetCompany} Engineering Team\n\nHi ${recipientRole},\n\nI hope this email finds you well! I have been following ${targetCompany}'s recent engineering innovations in real-time payments infrastructure and would love to connect.\n\nAs a Computer Science graduate specializing in React, TypeScript, and Node.js, I recently engineered a real-time analytics dashboard that boosted user engagement by 35% and reduced query latency by 74%. My background aligns directly with ${targetCompany}'s high-performance engineering standards.\n\nI would welcome 5 minutes to introduce myself or learn more about upcoming engineering opportunities on your team.\n\nBest regards,\n${db.user.name}\n${db.user.email} | ${db.user.headline}`;
+        const coldEmail = `Subject: CS Graduate & Software Engineer - Interest in ${targetCompany} Engineering Team\n\nHi ${recipientRole},\n\nI hope this email finds you well! I have been following ${targetCompany}'s recent engineering innovations in real-time payments infrastructure and would love to connect.\n\nAs a Computer Science graduate specializing in React, TypeScript, and Node.js, I recently engineered a real-time analytics dashboard that boosted user engagement by 35% and reduced query latency by 74%. My background aligns directly with ${targetCompany}'s high-performance engineering standards.\n\nI would welcome 5 minutes to introduce myself or learn more about upcoming engineering opportunities on your team.\n\nBest regards,\n${db.users[0]?.name || 'Alex Chen'}\n${db.users[0]?.email || 'user@example.com'}`;
 
         const linkedinConnectMsg = `Hi! I admire your work leading recruitment at ${targetCompany}. I'm a Software Engineer (React/TypeScript) passionate about building high-performance products. Would love to connect and keep in touch regarding future engineering roles!`;
 
@@ -446,17 +461,17 @@ const server = http.createServer((req, res) => {
         db.interviews.unshift({
           id: 'int_' + crypto.randomUUID().slice(0, 6),
           type,
-          targetRole: db.user.targetRole,
+          targetRole: db.users[0]?.targetRole || 'Software Engineer',
           date: new Date().toISOString().split('T')[0],
           overallScore: score,
           metrics: evalReport.metrics,
           feedback: evalReport.strengths[0]
         });
-        db.user.xp += 100;
+        if (db.users[0]) db.users[0].xp += 100;
         writeDb(db);
 
         res.writeHead(200);
-        res.end(JSON.stringify({ success: true, report: evalReport, user: db.user }));
+        res.end(JSON.stringify({ success: true, report: evalReport, user: db.users[0] }));
       });
       return;
     }
@@ -478,7 +493,7 @@ const server = http.createServer((req, res) => {
         } else if (lower.includes('salary') || lower.includes('negotiate')) {
           reply = `Salary Negotiation Rule #1: **Never state your target number first.**\n\nWhen asked about salary expectations, say: *"I am primarily focused on finding the right role fit. I'd love to learn more about the compensation range allocated for this position at [Company]."*`;
         } else {
-          reply = `Great question regarding your career progression! As a ${db.user.targetRole}, focusing on technical depth in system design, clear communication, and measurable project impact will set you apart from 90% of applicants. How else can I assist your job search today?`;
+          reply = `Great question regarding your career progression! As a ${db.users[0]?.targetRole || 'Software Engineer'}, focusing on technical depth in system design, clear communication, and measurable project impact will set you apart from 90% of applicants. How else can I assist your job search today?`;
         }
 
         db.chats.push({ id: 'msg_' + (Date.now() + 1), sender: 'ai', text: reply, timestamp: formatTime() });
@@ -497,12 +512,14 @@ const server = http.createServer((req, res) => {
         const task = db.tasks.find(t => t.id === body.id);
         if (task) {
           task.isCompleted = !task.isCompleted;
-          if (task.isCompleted) db.user.xp += task.xp;
-          else db.user.xp = Math.max(0, db.user.xp - task.xp);
+          if (db.users[0]) {
+            if (task.isCompleted) db.users[0].xp += task.xp;
+            else db.users[0].xp = Math.max(0, db.users[0].xp - task.xp);
+          }
         }
         writeDb(db);
         res.writeHead(200);
-        res.end(JSON.stringify({ success: true, tasks: db.tasks, user: db.user }));
+        res.end(JSON.stringify({ success: true, tasks: db.tasks, user: db.users[0] }));
       });
       return;
     }
@@ -510,10 +527,12 @@ const server = http.createServer((req, res) => {
     // POST /api/v1/subscription/toggle
     if (pathname === '/api/v1/subscription/toggle' && req.method === 'POST') {
       const db = readDb();
-      db.user.tier = db.user.tier === 'FREE' ? 'PREMIUM' : 'FREE';
+      if (db.users[0]) {
+        db.users[0].tier = db.users[0].tier === 'FREE' ? 'PREMIUM' : 'FREE';
+      }
       writeDb(db);
       res.writeHead(200);
-      res.end(JSON.stringify({ success: true, user: db.user }));
+      res.end(JSON.stringify({ success: true, user: db.users[0] }));
       return;
     }
 

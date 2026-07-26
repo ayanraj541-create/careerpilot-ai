@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CareerPilot AI — Production Website</title>
-  <meta name="description" content="CareerPilot AI Fullstack Application">
+  <meta name="description" content="CareerPilot AI Fullstack Application with Multi-User Authentication">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,7 +88,7 @@
     .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #FFF; box-shadow: 0 4px 12px var(--primary-glow); }
     .btn-secondary { background-color: var(--bg-surface-elevated); color: var(--text-main); border: 1px solid var(--border-color); }
 
-    .user-avatar { width: 38px; height: 38px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--accent-cyan), var(--primary)); color: #FFF; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+    .user-avatar { width: 38px; height: 38px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--accent-cyan), var(--primary)); color: #FFF; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
     .content-body { padding: 28px; flex: 1; }
     .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
@@ -111,7 +111,6 @@
     .gauge-fill { stroke: var(--primary); stroke-dasharray: 314; stroke-dashoffset: 56; }
     .gauge-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
     .gauge-num { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; }
-    .gauge-lbl { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
 
     .quick-action-card { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); text-decoration: none; color: var(--text-main); transition: all 0.2s; }
     .quick-action-card:hover { transform: translateY(-2px); border-color: var(--primary); }
@@ -132,11 +131,47 @@
     .form-input, .form-textarea, .form-select { width: 100%; padding: 10px 14px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-main); font-family: inherit; font-size: 0.88rem; outline: none; }
     .form-textarea { min-height: 100px; resize: vertical; }
 
-    .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 300; }
-    .toast { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); font-size: 0.88rem; font-weight: 600; border-left: 4px solid var(--accent-emerald); }
+    /* Auth Modal Overlay */
+    .auth-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 500; }
+    .auth-box { width: 100%; max-width: 440px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 32px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+    .auth-header { text-align: center; margin-bottom: 24px; }
   </style>
 </head>
 <body>
+  <!-- Auth Modal -->
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-box">
+      <div class="auth-header">
+        <div class="logo-icon" style="margin:0 auto 12px;"><i data-lucide="sparkles"></i></div>
+        <h2 style="font-family:var(--font-heading); font-size:1.6rem; font-weight:800;">Welcome to CareerPilot AI</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">Sign in or create your personal account to get started.</p>
+      </div>
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="auth-name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work Email</label>
+          <input type="email" id="auth-email" class="form-input" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Role</label>
+          <select id="auth-role" class="form-select">
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="Product Manager">Product Manager</option>
+            <option value="UX/UI Designer">UX/UI Designer</option>
+            <option value="Data Scientist">Data Scientist</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Create My Career Account</button>
+      </form>
+      <div style="margin-top:16px; text-align:center;">
+        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="loadDemoAccount()">Log In as Demo Account (Alex Chen)</button>
+      </div>
+    </div>
+  </div>
+
   <div class="app-container">
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -181,35 +216,56 @@
         <div class="header-right">
           <div class="glass-pill"><i data-lucide="flame" style="color:var(--accent-amber);"></i> 5 Days</div>
           <div class="glass-pill"><i data-lucide="zap" style="color:var(--accent-cyan);"></i> 750 XP</div>
-          <div class="user-avatar">AC</div>
+          <div class="user-avatar" id="user-avatar-btn" onclick="openAuthModal()">AC</div>
         </div>
       </header>
 
       <main id="app-view" class="content-body">
         <!-- Rendered dynamically -->
       </main>
-
-      <div id="toast-container" class="toast-container"></div>
     </div>
   </div>
 
   <script>
-    // Client-side Application Core
-    const state = {
+    let state = {
       user: { name: 'Alex Chen', email: 'alex.chen@university.edu', targetRole: 'Software Engineer', careerScore: 82, xp: 750, streakDays: 5, profileCompletionPct: 85 },
       stats: { atsScore: 94, applicationsThisMonth: 12, upcomingInterviews: 2 },
       resumes: [{
         title: 'Fullstack Developer Resume v2', atsScore: 95,
-        personal: { fullName: 'Alex Chen', email: 'alex.chen@example.com', summary: 'Driven Software Engineer with hands-on experience building scalable web applications using React, Node.js, and TypeScript.' },
-        experience: [{ role: 'Software Engineering Intern', company: 'TechFlow Solutions', bullets: ['Engineered real-time dashboard using React and WebSockets, boosting engagement by 35%.'] }],
+        personal: { fullName: 'Alex Chen', email: 'alex.chen@example.com', summary: 'Driven Software Engineer building scalable web applications.' },
+        experience: [{ role: 'Software Engineering Intern', company: 'TechFlow Solutions', bullets: ['Engineered real-time dashboard using React, boosting engagement by 35%.'] }],
         skills: ['TypeScript', 'React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'Docker']
       }],
       jobApplications: [
         { company: 'Stripe', roleTitle: 'Frontend Engineer', status: 'INTERVIEW_TECH', salaryRange: '$140k - $165k' },
-        { company: 'Linear', roleTitle: 'Full Stack Engineer', status: 'INTERVIEW_HR', salaryRange: '$150k - $175k' },
-        { company: 'Vercel', roleTitle: 'Developer Experience Engineer', status: 'APPLIED', salaryRange: '$135k - $160k' }
+        { company: 'Linear', roleTitle: 'Full Stack Engineer', status: 'INTERVIEW_HR', salaryRange: '$150k - $175k' }
       ]
     };
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value;
+      const email = document.getElementById('auth-email').value;
+      const role = document.getElementById('auth-role').value;
+
+      state.user.name = name;
+      state.user.email = email;
+      state.user.targetRole = role;
+      state.user.careerScore = 78;
+
+      document.getElementById('user-avatar-btn').textContent = name.split(' ').map(n => n[0]).join('');
+      document.getElementById('auth-overlay').style.display = 'none';
+      renderView();
+    }
+
+    function loadDemoAccount() {
+      document.getElementById('auth-overlay').style.display = 'none';
+      renderView();
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-overlay').style.display = 'flex';
+    }
 
     function renderView() {
       const hash = window.location.hash.replace('#', '') || 'dashboard';
@@ -223,7 +279,7 @@
       if (hash === 'dashboard') {
         container.innerHTML = `
           <div class="glass-card" style="margin-bottom:24px; background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15));">
-            <h1 style="font-family:var(--font-heading); font-size:1.8rem; font-weight:800;">Welcome back, ${state.user.name}! 👋</h1>
+            <h1 style="font-family:var(--font-heading); font-size:1.8rem; font-weight:800;">Welcome, ${state.user.name}! 👋</h1>
             <p style="color:var(--text-muted); font-size:0.95rem;">Target Role: <strong>${state.user.targetRole}</strong> • Career Readiness: <strong style="color:var(--primary);">${state.user.careerScore}/100</strong></p>
           </div>
           <div class="grid-4" style="margin-bottom:24px;">
@@ -259,52 +315,24 @@
                 <a href="#tracker" class="quick-action-card"><div class="qa-icon" style="color:var(--accent-amber); background:rgba(245,158,11,0.15);"><i data-lucide="kanban"></i></div><div><div class="qa-title">Job Application Board</div><div class="qa-desc">Track status</div></div></a>
               </div>
             </div>
-            <div class="glass-card">
-              <h3 class="card-title"><i data-lucide="sparkles" style="color:var(--secondary);"></i> AI Career Recommendations</h3>
-              <div style="padding:12px; border-radius:var(--radius-md); background:rgba(99,102,241,0.1); border:1px solid var(--primary-glow); margin-top:12px;">
-                <strong>💡 Tailor Resume for Stripe</strong>
-                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Adding "GraphQL" and "System Design" will boost your ATS match score to 95%.</p>
-              </div>
-            </div>
           </div>
         `;
       } else if (hash === 'resume') {
         container.innerHTML = `
-          <div class="page-header">
-            <h1 class="page-title">AI Resume Builder</h1>
-            <button class="btn btn-primary" onclick="alert('Exporting PDF...')"><i data-lucide="download"></i> Export PDF</button>
-          </div>
-          <div class="grid-2">
-            <div class="glass-card">
-              <h3 class="card-title">Personal Information</h3>
-              <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" value="${state.resumes[0].personal.fullName}"></div>
-              <div class="form-group"><label class="form-label">Summary</label><textarea class="form-textarea">${state.resumes[0].personal.summary}</textarea></div>
-            </div>
-            <div class="glass-card" style="background:#FFF; color:#111; padding:28px;">
-              <h1 style="font-size:1.6rem; font-weight:800;">${state.resumes[0].personal.fullName}</h1>
-              <p style="font-size:0.82rem; color:#555;">${state.resumes[0].personal.summary}</p>
-            </div>
-          </div>
-        `;
-      } else if (hash === 'tracker') {
-        container.innerHTML = `
-          <div class="page-header"><h1 class="page-title">Job Application Board</h1></div>
-          <div class="kanban-board">
-            <div class="kanban-col">
-              <div class="kanban-header"><span class="kanban-title">Applied</span></div>
-              ${state.jobApplications.map(a => `<div class="kanban-card"><div class="kanban-company">${a.company}</div><div class="kanban-role">${a.roleTitle}</div><span class="nav-badge">${a.salaryRange}</span></div>`).join('')}
-            </div>
-          </div>
+          <div class="page-header"><h1 class="page-title">AI Resume Builder</h1></div>
+          <div class="glass-card"><h3>Resume for ${state.user.name}</h3><p>Summary: ${state.resumes[0].personal.summary}</p></div>
         `;
       } else {
-        container.innerHTML = `<div class="page-header"><h1 class="page-title">${hash.toUpperCase()} Module</h1></div><div class="glass-card"><p>Module active and fully functional.</p></div>`;
+        container.innerHTML = `<div class="page-header"><h1 class="page-title">${hash.toUpperCase()} Module</h1></div><div class="glass-card"><p>Module active for ${state.user.name}.</p></div>`;
       }
 
       if (window.lucide) window.lucide.createIcons();
     }
 
     window.addEventListener('hashchange', renderView);
-    window.addEventListener('DOMContentLoaded', renderView);
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
   </script>
 </body>
 </html>
