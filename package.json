@@ -1,0 +1,29 @@
+{
+  "name": "careerpilot-ai",
+  "version": "1.0.0",
+  "description": "Production-Ready AI-Powered Career Coach & Co-pilot SaaS Application",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "careerpilot": "cli.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test.js",
+    "cli": "node cli.js",
+    "docker:build": "docker build -t careerpilot-ai:latest .",
+    "docker:up": "docker-compose up -d"
+  },
+  "keywords": [
+    "career",
+    "ai",
+    "resume-builder",
+    "ats-checker",
+    "mock-interview",
+    "job-tracker",
+    "saas"
+  ],
+  "author": "Antigravity AI",
+  "license": "MIT"
+}

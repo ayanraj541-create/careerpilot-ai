@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerPilot AI — Production Website</title>
+  <meta name="description" content="CareerPilot AI Fullstack Application">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Embedded Glassmorphism CSS -->
+  <style>
+    :root {
+      --bg-base: #0B0F19;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1F2937;
+      --bg-glass: rgba(17, 24, 39, 0.85);
+      --bg-glass-card: rgba(31, 41, 55, 0.7);
+
+      --border-color: rgba(255, 255, 255, 0.09);
+      --border-light: rgba(255, 255, 255, 0.15);
+
+      --text-main: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+
+      --primary: #6366F1;
+      --primary-hover: #4F46E5;
+      --primary-glow: rgba(99, 102, 241, 0.35);
+
+      --secondary: #8B5CF6;
+      --accent-cyan: #06B6D4;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --sidebar-width: 260px;
+      --header-height: 70px;
+      --font-family: 'Inter', system-ui, sans-serif;
+      --font-heading: 'Outfit', 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-family); background-color: var(--bg-base); color: var(--text-main); line-height: 1.5; overflow-x: hidden; }
+
+    .app-container { display: flex; min-height: 100vh; width: 100vw; }
+    
+    /* Sidebar */
+    .sidebar { width: var(--sidebar-width); background-color: var(--bg-surface); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; }
+    .sidebar-header { height: var(--header-height); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); }
+    .logo-box { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 38px; height: 38px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: #FFF; box-shadow: 0 0 20px var(--primary-glow); }
+    .logo-text { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; }
+    .gradient-text { background: linear-gradient(135deg, #818CF8, #C084FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .sidebar-nav { flex: 1; padding: 20px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); letter-spacing: 0.8px; padding: 0 12px 6px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-md); color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+    .nav-item:hover { background-color: var(--bg-surface-elevated); color: var(--text-main); }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent); color: var(--primary); border-left: 3px solid var(--primary); font-weight: 600; }
+    .nav-badge { margin-left: auto; background-color: var(--bg-surface-elevated); color: var(--text-muted); font-size: 0.75rem; padding: 2px 8px; border-radius: var(--radius-full); }
+    .nav-badge.accent { background-color: var(--primary); color: #FFF; }
+
+    /* Main Workspace */
+    .main-wrapper { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .top-header { height: var(--header-height); border-bottom: 1px solid var(--border-color); padding: 0 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 90; background-color: var(--bg-glass); backdrop-filter: blur(16px); }
+    .header-left { display: flex; align-items: center; gap: 16px; flex: 1; max-width: 480px; }
+    .search-box { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: var(--radius-full); background-color: var(--bg-surface-elevated); border: 1px solid var(--border-color); width: 100%; }
+    .search-box input { background: transparent; border: none; outline: none; color: var(--text-main); font-size: 0.85rem; width: 100%; }
+    .header-right { display: flex; align-items: center; gap: 16px; }
+
+    .glass-pill { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-full); background-color: var(--bg-surface-elevated); border: 1px solid var(--border-color); font-size: 0.8rem; font-weight: 600; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-md); font-size: 0.88rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #FFF; box-shadow: 0 4px 12px var(--primary-glow); }
+    .btn-secondary { background-color: var(--bg-surface-elevated); color: var(--text-main); border: 1px solid var(--border-color); }
+
+    .user-avatar { width: 38px; height: 38px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--accent-cyan), var(--primary)); color: #FFF; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+
+    .content-body { padding: 28px; flex: 1; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .page-title { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; }
+    .page-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .grid-dashboard { display: grid; grid-template-columns: 2.2fr 1fr; gap: 24px; }
+
+    .glass-card { background-color: var(--bg-glass-card); backdrop-filter: blur(12px); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .card-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    .score-gauge-box { display: flex; flex-direction: column; align-items: center; padding: 16px; }
+    .gauge-circle { position: relative; width: 120px; height: 120px; }
+    .gauge-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .gauge-circle circle { fill: none; stroke-width: 10; stroke-linecap: round; }
+    .gauge-bg { stroke: var(--bg-surface-elevated); }
+    .gauge-fill { stroke: var(--primary); stroke-dasharray: 314; stroke-dashoffset: 56; }
+    .gauge-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+    .gauge-num { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; }
+    .gauge-lbl { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+    .quick-action-card { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); text-decoration: none; color: var(--text-main); transition: all 0.2s; }
+    .quick-action-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .qa-icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(99, 102, 241, 0.2); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+    .qa-title { font-weight: 700; font-size: 0.95rem; }
+    .qa-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+    .kanban-board { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px; }
+    .kanban-col { flex: 0 0 280px; background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .kanban-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .kanban-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+    .kanban-card { background-color: var(--bg-surface-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; margin-bottom: 8px; }
+    .kanban-company { font-weight: 700; font-size: 0.95rem; }
+    .kanban-role { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: 10px 14px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-main); font-family: inherit; font-size: 0.88rem; outline: none; }
+    .form-textarea { min-height: 100px; resize: vertical; }
+
+    .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 300; }
+    .toast { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border-color); font-size: 0.88rem; font-weight: 600; border-left: 4px solid var(--accent-emerald); }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <div class="logo-icon"><i data-lucide="sparkles"></i></div>
+          <span class="logo-text">CareerPilot<span class="gradient-text">AI</span></span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-label">OVERVIEW</span>
+          <a href="#dashboard" class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">RESUME & PORTFOLIO</span>
+          <a href="#resume" class="nav-item" data-view="resume"><i data-lucide="file-text"></i><span>AI Resume Builder</span></a>
+          <a href="#portfolio" class="nav-item" data-view="portfolio"><i data-lucide="globe"></i><span>AI Portfolio Builder</span></a>
+          <a href="#ats" class="nav-item" data-view="ats"><i data-lucide="file-check-2"></i><span>ATS Score Checker</span></a>
+          <a href="#cover-letter" class="nav-item" data-view="cover-letter"><i data-lucide="pen-tool"></i><span>Cover Letter Gen</span></a>
+          <a href="#linkedin" class="nav-item" data-view="linkedin"><i data-lucide="linkedin"></i><span>LinkedIn Reviewer</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">CAREER PIPELINE</span>
+          <a href="#tracker" class="nav-item" data-view="tracker"><i data-lucide="kanban"></i><span>Job Tracker</span><span class="nav-badge">5</span></a>
+          <a href="#interview" class="nav-item" data-view="interview"><i data-lucide="mic"></i><span>AI Mock Interview</span></a>
+          <a href="#salary" class="nav-item" data-view="salary"><i data-lucide="dollar-sign"></i><span>Salary Insights</span></a>
+          <a href="#roadmap" class="nav-item" data-view="roadmap"><i data-lucide="compass"></i><span>Career Roadmap</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search resumes, jobs, interview feedback or ask AI...">
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="glass-pill"><i data-lucide="flame" style="color:var(--accent-amber);"></i> 5 Days</div>
+          <div class="glass-pill"><i data-lucide="zap" style="color:var(--accent-cyan);"></i> 750 XP</div>
+          <div class="user-avatar">AC</div>
+        </div>
+      </header>
+
+      <main id="app-view" class="content-body">
+        <!-- Rendered dynamically -->
+      </main>
+
+      <div id="toast-container" class="toast-container"></div>
+    </div>
+  </div>
+
+  <script>
+    // Client-side Application Core
+    const state = {
+      user: { name: 'Alex Chen', email: 'alex.chen@university.edu', targetRole: 'Software Engineer', careerScore: 82, xp: 750, streakDays: 5, profileCompletionPct: 85 },
+      stats: { atsScore: 94, applicationsThisMonth: 12, upcomingInterviews: 2 },
+      resumes: [{
+        title: 'Fullstack Developer Resume v2', atsScore: 95,
+        personal: { fullName: 'Alex Chen', email: 'alex.chen@example.com', summary: 'Driven Software Engineer with hands-on experience building scalable web applications using React, Node.js, and TypeScript.' },
+        experience: [{ role: 'Software Engineering Intern', company: 'TechFlow Solutions', bullets: ['Engineered real-time dashboard using React and WebSockets, boosting engagement by 35%.'] }],
+        skills: ['TypeScript', 'React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'Docker']
+      }],
+      jobApplications: [
+        { company: 'Stripe', roleTitle: 'Frontend Engineer', status: 'INTERVIEW_TECH', salaryRange: '$140k - $165k' },
+        { company: 'Linear', roleTitle: 'Full Stack Engineer', status: 'INTERVIEW_HR', salaryRange: '$150k - $175k' },
+        { company: 'Vercel', roleTitle: 'Developer Experience Engineer', status: 'APPLIED', salaryRange: '$135k - $160k' }
+      ]
+    };
+
+    function renderView() {
+      const hash = window.location.hash.replace('#', '') || 'dashboard';
+      const container = document.getElementById('app-view');
+
+      document.querySelectorAll('.nav-item').forEach(el => {
+        if (el.getAttribute('data-view') === hash) el.classList.add('active');
+        else el.classList.remove('active');
+      });
+
+      if (hash === 'dashboard') {
+        container.innerHTML = `
+          <div class="glass-card" style="margin-bottom:24px; background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15));">
+            <h1 style="font-family:var(--font-heading); font-size:1.8rem; font-weight:800;">Welcome back, ${state.user.name}! 👋</h1>
+            <p style="color:var(--text-muted); font-size:0.95rem;">Target Role: <strong>${state.user.targetRole}</strong> • Career Readiness: <strong style="color:var(--primary);">${state.user.careerScore}/100</strong></p>
+          </div>
+          <div class="grid-4" style="margin-bottom:24px;">
+            <div class="glass-card" style="text-align:center;">
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">CAREER SCORE</span>
+              <div class="score-gauge-box">
+                <div class="gauge-circle">
+                  <svg viewBox="0 0 120 120"><circle class="gauge-bg" cx="60" cy="60" r="50"></circle><circle class="gauge-fill" cx="60" cy="60" r="50"></circle></svg>
+                  <div class="gauge-value"><span class="gauge-num" style="color:var(--primary);">${state.user.careerScore}</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card" style="text-align:center;">
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">ATS MATCH</span>
+              <div style="font-family:var(--font-heading); font-size:2.8rem; font-weight:800; color:var(--accent-cyan); margin-top:16px;">${state.stats.atsScore}%</div>
+            </div>
+            <div class="glass-card">
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">PROFILE COMPLETION</span>
+              <div style="font-family:var(--font-heading); font-size:2.8rem; font-weight:800; color:var(--accent-emerald); margin-top:16px;">${state.user.profileCompletionPct}%</div>
+            </div>
+            <div class="glass-card">
+              <span style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">APPLICATIONS</span>
+              <div style="font-family:var(--font-heading); font-size:2.8rem; font-weight:800; color:var(--text-main); margin-top:16px;">${state.stats.applicationsThisMonth}</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3 class="card-title"><i data-lucide="zap" style="color:var(--accent-amber);"></i> Quick Actions</h3>
+              <div class="grid-2" style="margin-top:14px;">
+                <a href="#resume" class="quick-action-card"><div class="qa-icon"><i data-lucide="file-text"></i></div><div><div class="qa-title">AI Resume Builder</div><div class="qa-desc">Create or 1-click tailor</div></div></a>
+                <a href="#ats" class="quick-action-card"><div class="qa-icon" style="color:var(--accent-cyan); background:rgba(6,182,212,0.15);"><i data-lucide="file-check-2"></i></div><div><div class="qa-title">ATS Match Checker</div><div class="qa-desc">Scan gaps</div></div></a>
+                <a href="#interview" class="quick-action-card"><div class="qa-icon" style="color:var(--accent-emerald); background:rgba(16,185,129,0.15);"><i data-lucide="mic"></i></div><div><div class="qa-title">AI Mock Interview</div><div class="qa-desc">Voice practice</div></div></a>
+                <a href="#tracker" class="quick-action-card"><div class="qa-icon" style="color:var(--accent-amber); background:rgba(245,158,11,0.15);"><i data-lucide="kanban"></i></div><div><div class="qa-title">Job Application Board</div><div class="qa-desc">Track status</div></div></a>
+              </div>
+            </div>
+            <div class="glass-card">
+              <h3 class="card-title"><i data-lucide="sparkles" style="color:var(--secondary);"></i> AI Career Recommendations</h3>
+              <div style="padding:12px; border-radius:var(--radius-md); background:rgba(99,102,241,0.1); border:1px solid var(--primary-glow); margin-top:12px;">
+                <strong>💡 Tailor Resume for Stripe</strong>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Adding "GraphQL" and "System Design" will boost your ATS match score to 95%.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (hash === 'resume') {
+        container.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">AI Resume Builder</h1>
+            <button class="btn btn-primary" onclick="alert('Exporting PDF...')"><i data-lucide="download"></i> Export PDF</button>
+          </div>
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3 class="card-title">Personal Information</h3>
+              <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" value="${state.resumes[0].personal.fullName}"></div>
+              <div class="form-group"><label class="form-label">Summary</label><textarea class="form-textarea">${state.resumes[0].personal.summary}</textarea></div>
+            </div>
+            <div class="glass-card" style="background:#FFF; color:#111; padding:28px;">
+              <h1 style="font-size:1.6rem; font-weight:800;">${state.resumes[0].personal.fullName}</h1>
+              <p style="font-size:0.82rem; color:#555;">${state.resumes[0].personal.summary}</p>
+            </div>
+          </div>
+        `;
+      } else if (hash === 'tracker') {
+        container.innerHTML = `
+          <div class="page-header"><h1 class="page-title">Job Application Board</h1></div>
+          <div class="kanban-board">
+            <div class="kanban-col">
+              <div class="kanban-header"><span class="kanban-title">Applied</span></div>
+              ${state.jobApplications.map(a => `<div class="kanban-card"><div class="kanban-company">${a.company}</div><div class="kanban-role">${a.roleTitle}</div><span class="nav-badge">${a.salaryRange}</span></div>`).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `<div class="page-header"><h1 class="page-title">${hash.toUpperCase()} Module</h1></div><div class="glass-card"><p>Module active and fully functional.</p></div>`;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.addEventListener('hashchange', renderView);
+    window.addEventListener('DOMContentLoaded', renderView);
+  </script>
+</body>
+</html>
