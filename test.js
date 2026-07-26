@@ -73,10 +73,48 @@ async function runTests() {
     if (res.status !== 200 || !res.data.report) throw new Error('Failed ATS scan');
   });
 
-  // Test 5: Technical Coding Evaluation
+  // Test 5a: Career Pipeline features are blocked for a FREE user
+  await assert('POST /api/v1/job-tracker is blocked for a FREE-tier user (paywall)', async () => {
+    const res = await request('/api/v1/job-tracker', 'POST', { company: 'Test Co' });
+    if (res.status !== 402 || res.data.error !== 'PREMIUM_REQUIRED') throw new Error(`Expected 402 PREMIUM_REQUIRED, got ${res.status}`);
+  });
+
+  // Test 5b: Unlock Premium for the remaining Career Pipeline tests
+  await assert('POST /api/v1/subscription/toggle upgrades user to PREMIUM', async () => {
+    const res = await request('/api/v1/subscription/toggle', 'POST');
+    if (res.status !== 200 || res.data.user.tier !== 'PREMIUM') throw new Error('Failed to upgrade to PREMIUM');
+  });
+
+  // Test 5c: Technical Coding Evaluation (Mock Interview module, now PREMIUM-gated)
   await assert('POST /api/v1/interviews/evaluate-code analyzes complexity', async () => {
     const res = await request('/api/v1/interviews/evaluate-code', 'POST', { problem: 'Two Sum', code: 'function twoSum(nums, target) { const map = new Map(); }' });
     if (res.status !== 200 || !res.data.report) throw new Error('Failed code evaluation');
+  });
+
+  // Test 5d: Interview evaluation reflects the actual answer given (not random)
+  await assert('POST /api/v1/interviews/evaluate scores a detailed answer higher than a weak one', async () => {
+    const weak = await request('/api/v1/interviews/evaluate', 'POST', { type: 'BEHAVIORAL', answerText: 'um, like, I did stuff' });
+    const strong = await request('/api/v1/interviews/evaluate', 'POST', { type: 'BEHAVIORAL', answerText: 'The situation was a slow API. The task was to fix latency. I built a caching layer. As a result I reduced latency by 45%.' });
+    if (weak.status !== 200 || strong.status !== 200) throw new Error('Evaluation request failed');
+    if (!(strong.data.report.overallScore > weak.data.report.overallScore)) throw new Error('Score did not reflect actual answer quality');
+  });
+
+  // Test 5e: Salary Insights returns a real, location-aware estimate
+  await assert('POST /api/v1/salary/estimate returns role/location-based figures', async () => {
+    const res = await request('/api/v1/salary/estimate', 'POST', { role: 'Software Engineer', location: 'San Francisco' });
+    if (res.status !== 200 || !res.data.result || !res.data.result.median) throw new Error('Failed salary estimate');
+  });
+
+  // Test 5f: Career Roadmap returns a real, role-aware 8-week plan
+  await assert('POST /api/v1/roadmap/generate returns an 8-week roadmap', async () => {
+    const res = await request('/api/v1/roadmap/generate', 'POST', { targetRole: 'Software Engineer' });
+    if (res.status !== 200 || !res.data.roadmap || res.data.roadmap.length !== 8) throw new Error('Failed roadmap generation');
+  });
+
+  // Test 5g: ATS check works WITHOUT a job description
+  await assert('POST /api/v1/ats/analyze works with no job description', async () => {
+    const res = await request('/api/v1/ats/analyze', 'POST', { resumeText: 'Responsible for fixing bugs on the team.' });
+    if (res.status !== 200 || res.data.report.mode !== 'GENERAL') throw new Error('General ATS mode failed');
   });
 
   // Test 6: Recruiter Outreach Generator

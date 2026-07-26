@@ -1,222 +1,35 @@
 {
-  "user": {
-    "id": "usr_101",
-    "name": "Alex Chen",
-    "email": "alex.chen@university.edu",
-    "headline": "Aspiring Full Stack Engineer | CS Graduate",
-    "targetRole": "Software Engineer",
-    "tier": "PREMIUM",
-    "xp": 1350,
-    "streakDays": 5,
-    "profileCompletionPct": 85,
-    "careerScore": 82
-  },
-  "stats": {
-    "resumeScore": 95,
-    "atsScore": 95,
-    "applicationsThisMonth": 12,
-    "upcomingInterviews": 2
-  },
+  "users": [
+    {
+      "id": "usr_demo",
+      "name": "",
+      "email": "",
+      "password": "",
+      "headline": "",
+      "targetRole": "",
+      "tier": "FREE",
+      "xp": 0,
+      "streakDays": 0,
+      "profileCompletionPct": 0,
+      "careerScore": 0
+    }
+  ],
+  "stats": { "resumeScore": 0, "atsScore": 0, "applicationsThisMonth": 0, "upcomingInterviews": 0 },
   "resumes": [
     {
-      "id": "res_1",
-      "title": "Fullstack Developer Resume v2",
-      "template": "modern",
-      "atsScore": 95,
-      "updatedAt": "2026-07-24T14:30:00Z",
-      "personal": {
-        "fullName": "Alex Chen",
-        "email": "alex.chen@example.com",
-        "phone": "+1 (555) 234-5678",
-        "location": "San Francisco, CA",
-        "linkedin": "linkedin.com/in/alexchen",
-        "github": "github.com/alexchen",
-        "summary": "Driven Software Engineer with hands-on experience building scalable web applications using React, Node.js, and TypeScript. Passionate about AI integration, performance optimization, and clean architecture."
-      },
-      "experience": [
-        {
-          "id": "exp_1",
-          "role": "Software Engineering Intern",
-          "company": "TechFlow Solutions",
-          "location": "San Francisco, CA",
-          "startDate": "May 2025",
-          "endDate": "Aug 2025",
-          "bullets": [
-            "Engineered real-time payment dashboard using React, TypeScript, and WebSockets, accelerating transaction visualization speed by 35%.",
-            "Optimized REST API database queries and GraphQL resolver pipelines, reducing mean P99 latency from 420ms to 110ms under peak load.",
-            "Architected automated CI/CD deployment pipelines using Docker and GitHub Actions, achieving 99.9% uptime across production clusters."
-          ]
-        }
-      ],
-      "education": [
-        {
-          "id": "edu_1",
-          "school": "University of California, Berkeley",
-          "degree": "B.S. Computer Science",
-          "year": "2022 - 2026",
-          "gpa": "3.8/4.0"
-        }
-      ],
-      "skills": [
-        "TypeScript",
-        "React.js",
-        "Next.js",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Prisma",
-        "Tailwind CSS",
-        "Docker",
-        "Git",
-        "GraphQL",
-        "CI/CD",
-        "System Design"
-      ],
-      "projects": [
-        {
-          "id": "proj_1",
-          "name": "AI Smart Task Planner",
-          "technologies": "React, Node.js, OpenAI API",
-          "description": "Built an intelligent daily planner that categorizes tasks using LLMs, serving over 1,200 active monthly users."
-        }
-      ]
+      "id": "res_1", "userId": "usr_demo", "title": "My Resume", "template": "modern",
+      "accentColor": "#6366F1", "atsScore": 0, "updatedAt": "2026-07-26T00:00:00Z",
+      "personal": { "fullName": "", "email": "", "phone": "", "location": "", "linkedin": "", "github": "", "summary": "" },
+      "experience": [], "education": [], "skills": [], "projects": []
     }
   ],
-  "jobApplications": [
-    {
-      "id": "app_1",
-      "company": "Stripe",
-      "roleTitle": "Frontend Engineer - Dashboard",
-      "status": "INTERVIEW_TECH",
-      "salaryRange": "$140k - $165k",
-      "location": "San Francisco, CA (Hybrid)",
-      "appliedDate": "2026-07-10",
-      "interviewDate": "2026-07-28",
-      "jobDescription": "Seeking a strong React/TypeScript engineer to build high-performance dashboard UI components.",
-      "notes": "Prepare system design for real-time payments graph and state management questions."
-    },
-    {
-      "id": "app_2",
-      "company": "Linear",
-      "roleTitle": "Full Stack Engineer",
-      "status": "INTERVIEW_HR",
-      "salaryRange": "$150k - $175k",
-      "location": "Remote",
-      "appliedDate": "2026-07-12",
-      "interviewDate": "2026-07-26",
-      "jobDescription": "Build sleek, responsive UI interactions and GraphQL backend services.",
-      "notes": "Recruiter call went super well! Advancing to behavioral round."
-    },
-    {
-      "id": "app_3",
-      "company": "Vercel",
-      "roleTitle": "Developer Experience Engineer",
-      "status": "APPLIED",
-      "salaryRange": "$135k - $160k",
-      "location": "Remote",
-      "appliedDate": "2026-07-18",
-      "interviewDate": null,
-      "notes": "Referral sent by Sarah from alumni network."
-    },
-    {
-      "id": "app_4",
-      "company": "Datadog",
-      "roleTitle": "Software Engineer - Platform",
-      "status": "ASSESSMENT",
-      "salaryRange": "$130k - $155k",
-      "location": "New York, NY",
-      "appliedDate": "2026-07-15",
-      "interviewDate": "2026-07-27",
-      "notes": "Online coding assessment due on Tuesday."
-    },
-    {
-      "id": "app_5",
-      "company": "Notion",
-      "roleTitle": "Product Engineer",
-      "status": "WISHLIST",
-      "salaryRange": "$145k - $170k",
-      "location": "San Francisco, CA",
-      "appliedDate": null,
-      "notes": "Need to tailor resume for rich text editor experience."
-    }
-  ],
+  "jobApplications": [],
   "tasks": [
-    {
-      "id": "tsk_1",
-      "title": "Complete 1 Technical Mock Interview",
-      "category": "Interview",
-      "xp": 100,
-      "isCompleted": false,
-      "dueDate": "Today"
-    },
-    {
-      "id": "tsk_2",
-      "title": "Tailor resume for Stripe interview",
-      "category": "Resume",
-      "xp": 50,
-      "isCompleted": true,
-      "dueDate": "Today"
-    },
-    {
-      "id": "tsk_3",
-      "title": "Run ATS check against Linear Job Spec",
-      "category": "ATS",
-      "xp": 50,
-      "isCompleted": true,
-      "dueDate": "Yesterday"
-    },
-    {
-      "id": "tsk_4",
-      "title": "Connect with 3 alumni on LinkedIn",
-      "category": "Networking",
-      "xp": 75,
-      "isCompleted": false,
-      "dueDate": "This Week"
-    },
-    {
-      "id": "tsk_5",
-      "title": "Review Salary Negotiation Playbook",
-      "category": "Salary",
-      "xp": 40,
-      "isCompleted": false,
-      "dueDate": "This Week"
-    }
+    { "id": "tsk_1", "title": "Complete your profile", "category": "Profile", "xp": 25, "isCompleted": false, "dueDate": "Today" },
+    { "id": "tsk_2", "title": "Build your first resume", "category": "Resume", "xp": 50, "isCompleted": false, "dueDate": "This Week" }
   ],
-  "interviews": [
-    {
-      "id": "int_1",
-      "type": "TECHNICAL",
-      "targetRole": "Software Engineer",
-      "date": "2026-07-22",
-      "overallScore": 86,
-      "metrics": {
-        "confidence": 88,
-        "communication": 90,
-        "technicalAccuracy": 85,
-        "fillerWordsCount": 3,
-        "speechSpeedWpm": 145
-      },
-      "feedback": "Excellent STAR format answers! Clear explanation of database optimization. Consider slowing down slightly when introducing complex system architectures."
-    }
-  ],
+  "interviews": [],
   "chats": [
-    {
-      "id": "msg_1",
-      "sender": "ai",
-      "text": "Hello Alex! I am your CareerPilot AI co-pilot. How can I assist your job search today? You can ask me to review a bullet point, generate a cover letter, prepare for an upcoming interview, or negotiate an offer!",
-      "timestamp": "19:30"
-    },
-    {
-      "id": "msg_1785028344588",
-      "sender": "user",
-      "text": "Hii",
-      "timestamp": "21:12"
-    },
-    {
-      "id": "msg_1785028344593",
-      "sender": "ai",
-      "text": "Great question regarding your career progression! As a Software Engineer, focusing on technical depth in system design, clear communication, and measurable project impact will set you apart from 90% of applicants. How else can I assist your job search today?",
-      "timestamp": "21:12"
-    }
+    { "id": "msg_1", "sender": "ai", "text": "Hi! I am your CareerPilot AI co-pilot. Tell me about your career goals and I can help with your resume, interview prep, or job search strategy.", "timestamp": "00:00" }
   ]
 }

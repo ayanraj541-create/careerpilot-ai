@@ -9,21 +9,15 @@ services:
     environment:
       - PORT=3000
       - NODE_ENV=production
-      - DATABASE_URL=postgresql://careerpilot:secretpass@postgres:5432/careerpilot_db
-    depends_on:
-      - postgres
-
-  postgres:
-    image: postgres:16-alpine
-    container_name: careerpilot_db
-    environment:
-      POSTGRES_USER: careerpilot
-      POSTGRES_PASSWORD: secretpass
-      POSTGRES_DB: careerpilot_db
-    ports:
-      - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # Persists data/db.json on the host so data survives container
+      # restarts/redeploys. Without this, every restart wipes all data.
+      - ./data:/app/data
 
-volumes:
-  pgdata:
+# NOTE: A Postgres service used to be declared here, but server.js never
+# actually connects to a database anywhere in the code — it reads/writes a
+# local JSON file (data/db.json). Running Postgres alongside it did nothing
+# but consume resources. If you want real persistence for a multi-user
+# deployment (e.g. on Vercel, where the filesystem is read-only), that's
+# the actual next step — wiring server.js up to a real hosted database —
+# rather than this compose file alone.
