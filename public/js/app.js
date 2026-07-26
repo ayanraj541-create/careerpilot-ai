@@ -1,4 +1,4 @@
-// Main Frontend Application Router & Controller for CareerPilot AI (Bug-Free Audit)
+// Main Frontend Application Router & Controller for CareerPilot AI (Dynamic Multi-User Auth & Onboarding)
 
 import { API } from './utils/api.js';
 import { VoiceRecorder } from './utils/audioRecorder.js';
@@ -30,27 +30,110 @@ class Application {
   async init() {
     try {
       this.state = await API.getState();
+      
+      // Check local storage for personalized user account
+      const savedUser = localStorage.getItem('careerpilot_user');
+      if (savedUser) {
+        try {
+          this.state.user = { ...this.state.user, ...JSON.parse(savedUser) };
+        } catch(e) {}
+      }
+
       this.bindGlobalEvents();
       this.handleHashChange();
       this.updateHeaderStats();
+
+      // Show welcome onboarding modal if first time visit
+      if (!savedUser) {
+        this.showOnboardingModal();
+      }
     } catch (err) {
       console.error('Initialization error:', err);
-      this.showToast('Failed to connect to CareerPilot backend server.', 'warning');
     }
+  }
+
+  showOnboardingModal() {
+    this.openModal('Welcome to CareerPilot AI 🚀', `
+      <div style="text-align: center; margin-bottom: 20px;">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Please create your personal career account to get started.</p>
+      </div>
+      <form id="onboarding-auth-form">
+        <div class="form-group">
+          <label class="form-label">Your Full Name</label>
+          <input type="text" id="onboard-name" class="form-input" required placeholder="e.g. Bhairu Singh">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Email Address</label>
+          <input type="email" id="onboard-email" class="form-input" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Target Role Title</label>
+          <select id="onboard-role" class="form-select">
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="Product Manager">Product Manager</option>
+            <option value="UX/UI Designer">UX/UI Designer</option>
+            <option value="Data Scientist">Data Scientist</option>
+            <option value="Marketing Manager">Marketing Manager</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 12px;">
+          Create My Personal Account
+        </button>
+      </form>
+      <div style="margin-top: 14px; text-align: center;">
+        <button class="btn btn-secondary btn-sm" id="load-guest-demo-btn" style="width: 100%;">
+          Continue as Guest / Demo Account
+        </button>
+      </div>
+    `);
+
+    document.getElementById('onboarding-auth-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('onboard-name').value;
+      const email = document.getElementById('onboard-email').value;
+      const targetRole = document.getElementById('onboard-role').value;
+
+      const newUser = {
+        name,
+        email,
+        targetRole,
+        headline: `Aspiring ${targetRole}`,
+        careerScore: 78,
+        xp: 100,
+        streakDays: 1
+      };
+
+      localStorage.setItem('careerpilot_user', JSON.stringify(newUser));
+      this.state.user = { ...this.state.user, ...newUser };
+
+      if (this.state.resumes && this.state.resumes[0]) {
+        this.state.resumes[0].personal.fullName = name;
+        this.state.resumes[0].personal.email = email;
+      }
+
+      this.closeModal();
+      this.updateHeaderStats();
+      this.renderView();
+      this.showToast(`Welcome ${name}! Your account is active.`, 'success');
+    });
+
+    document.getElementById('load-guest-demo-btn')?.addEventListener('click', () => {
+      this.closeModal();
+    });
   }
 
   updateHeaderStats() {
     if (!this.state || !this.state.user) return;
     const user = this.state.user;
     
-    document.getElementById('header-streak').textContent = `${user.streakDays} Days`;
-    document.getElementById('header-xp').textContent = `${user.xp} XP`;
+    document.getElementById('header-streak').textContent = `${user.streakDays || 1} Days`;
+    document.getElementById('header-xp').textContent = `${user.xp || 100} XP`;
     document.getElementById('sidebar-app-count').textContent = (this.state.jobApplications || []).length;
     document.getElementById('sidebar-task-count').textContent = (this.state.tasks || []).filter(t => !t.isCompleted).length;
-    document.getElementById('menu-user-name').textContent = user.name;
-    document.getElementById('menu-user-email').textContent = user.email;
+    document.getElementById('menu-user-name').textContent = user.name || 'User';
+    document.getElementById('menu-user-email').textContent = user.email || 'user@example.com';
 
-    const initials = (user.name || 'Alex Chen').split(' ').map(n => n[0]).join('');
+    const initials = (user.name || 'User').split(' ').map(n => n[0]).join('');
     document.getElementById('user-initials').textContent = initials;
   }
 
@@ -63,10 +146,22 @@ class Application {
     });
 
     document.getElementById('toggle-sidebar-btn')?.addEventListener('click', () => {
-      document.getElementById('sidebar')?.classList.toggle('show');
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar?.classList.contains('show')) {
+        this.closeMobileSidebar();
+      } else {
+        this.openMobileSidebar();
+      }
     });
-    document.getElementById('close-sidebar-btn')?.addEventListener('click', () => {
-      document.getElementById('sidebar')?.classList.remove('show');
+    document.getElementById('close-sidebar-btn')?.addEventListener('click', () => this.closeMobileSidebar());
+    document.getElementById('sidebar-overlay')?.addEventListener('click', () => this.closeMobileSidebar());
+
+    // Auto-close the mobile drawer once a nav link is tapped, so the menu
+    // doesn't stay stuck open over the page the user just navigated to.
+    document.querySelectorAll('.sidebar .nav-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        if (window.innerWidth <= 768) this.closeMobileSidebar();
+      });
     });
 
     const qaTrigger = document.getElementById('quick-action-trigger');
@@ -81,6 +176,14 @@ class Application {
     userAvatar?.addEventListener('click', (e) => {
       e.stopPropagation();
       userMenu?.classList.toggle('show');
+    });
+
+    document.getElementById('logout-btn')?.addEventListener('click', () => {
+      localStorage.removeItem('careerpilot_user');
+      this.state.user.name = 'User';
+      this.state.user.email = 'user@example.com';
+      this.updateHeaderStats();
+      this.showOnboardingModal();
     });
 
     document.addEventListener('click', () => {
@@ -147,7 +250,7 @@ class Application {
       const res = await API.toggleTask(taskId);
       if (res.success) {
         this.state.tasks = res.tasks;
-        this.state.user = res.user;
+        this.state.user = { ...this.state.user, ...res.user };
         this.updateHeaderStats();
         this.renderView();
         this.showToast('Task updated! XP updated.', 'success');
@@ -156,7 +259,7 @@ class Application {
 
     // Export PDF
     if (target.id === 'export-pdf-btn') {
-      exportResumeToPDF('resume-preview-doc', 'Alex_Chen_Resume.pdf');
+      exportResumeToPDF('resume-preview-doc', `${(this.state.user.name || 'Resume').replace(/\s+/g, '_')}_Resume.pdf`);
     }
 
     // Export Portfolio HTML
@@ -166,7 +269,7 @@ class Application {
         const blob = new Blob([`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${this.state.user.name} - Portfolio</title><style>body{margin:0;font-family:sans-serif;background:#0B0F19;color:#FFF;}</style></head><body>${htmlContent}</body></html>`], { type: 'text/html' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `${this.state.user.name.replace(/\s+/g, '_')}_Portfolio.html`;
+        a.download = `${(this.state.user.name || 'Portfolio').replace(/\s+/g, '_')}_Portfolio.html`;
         a.click();
         this.showToast('Portfolio HTML exported successfully!', 'success');
       }
@@ -296,7 +399,7 @@ class Application {
           metrics: res.report.metrics,
           feedback: res.report.strengths[0]
         });
-        this.state.user = res.user;
+        this.state.user = { ...this.state.user, ...res.user };
         this.updateHeaderStats();
         this.renderView();
         this.showToast(`Interview Evaluated! Score: ${res.report.overallScore}/100 (+100 XP)`, 'success');
@@ -388,7 +491,7 @@ class Application {
     if (target.id === 'toggle-sub-plan-btn') {
       const res = await API.toggleSubscription();
       if (res.success) {
-        this.state.user = res.user;
+        this.state.user = { ...this.state.user, ...res.user };
         this.renderView();
         this.showToast(`Switched plan to ${res.user.tier}`, 'success');
       }
@@ -407,6 +510,16 @@ class Application {
         this.showToast('Cover letter copied to clipboard!', 'success');
       }
     }
+  }
+
+  openMobileSidebar() {
+    document.getElementById('sidebar')?.classList.add('show');
+    document.getElementById('sidebar-overlay')?.classList.add('show');
+  }
+
+  closeMobileSidebar() {
+    document.getElementById('sidebar')?.classList.remove('show');
+    document.getElementById('sidebar-overlay')?.classList.remove('show');
   }
 
   openModal(title, bodyHtml) {

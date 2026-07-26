@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerPilot AI — All-in-One AI Career Copilot & Coach</title>
+  <meta name="description" content="CareerPilot AI is the premiere AI career copilot helping students and professionals build ATS resumes, practice voice mock interviews, track job applications, and land top-tier tech roles.">
+  <meta name="keywords" content="AI Resume Builder, ATS Score Checker, AI Mock Interview, Job Tracker, Career Roadmap, Portfolio Generator">
+  <meta name="theme-color" content="#6366F1">
+  <meta property="og:title" content="CareerPilot AI — All-in-One AI Career Copilot">
+  <meta property="og:description" content="AI-powered career coaching platform for resume optimization, interview prep, and job tracking.">
+  <meta property="og:type" content="website">
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Production Design System Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="app-shell" class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-box">
+          <div class="logo-icon">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <span class="logo-text">CareerPilot<span class="gradient-text">AI</span></span>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only"><i data-lucide="x"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-label">OVERVIEW</span>
+          <a href="#dashboard" class="nav-item active" data-view="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">RESUME & PORTFOLIO</span>
+          <a href="#resume" class="nav-item" data-view="resume">
+            <i data-lucide="file-text"></i>
+            <span>AI Resume Builder</span>
+          </a>
+          <a href="#portfolio" class="nav-item" data-view="portfolio">
+            <i data-lucide="globe"></i>
+            <span>AI Portfolio Builder</span>
+          </a>
+          <a href="#ats" class="nav-item" data-view="ats">
+            <i data-lucide="file-check-2"></i>
+            <span>ATS Score Checker</span>
+          </a>
+          <a href="#cover-letter" class="nav-item" data-view="cover-letter">
+            <i data-lucide="pen-tool"></i>
+            <span>Cover Letter Gen</span>
+          </a>
+          <a href="#linkedin" class="nav-item" data-view="linkedin">
+            <i data-lucide="linkedin"></i>
+            <span>LinkedIn & Outreach</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">CAREER PIPELINE</span>
+          <a href="#tracker" class="nav-item" data-view="tracker">
+            <i data-lucide="kanban"></i>
+            <span>Job Tracker</span>
+            <span class="nav-badge" id="sidebar-app-count">5</span>
+          </a>
+          <a href="#interview" class="nav-item" data-view="interview">
+            <i data-lucide="mic"></i>
+            <span>AI Mock Interview</span>
+          </a>
+          <a href="#salary" class="nav-item" data-view="salary">
+            <i data-lucide="dollar-sign"></i>
+            <span>Salary Insights</span>
+          </a>
+          <a href="#roadmap" class="nav-item" data-view="roadmap">
+            <i data-lucide="compass"></i>
+            <span>Career Roadmap</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">GROWTH & AI</span>
+          <a href="#tasks" class="nav-item" data-view="tasks">
+            <i data-lucide="check-square"></i>
+            <span>Weekly Tasks</span>
+            <span class="nav-badge accent" id="sidebar-task-count">3</span>
+          </a>
+          <a href="#chat" class="nav-item" data-view="chat">
+            <i data-lucide="bot"></i>
+            <span>AI Career Chat</span>
+          </a>
+        </div>
+
+        <div class="nav-group border-top">
+          <a href="#profile" class="nav-item" data-view="profile">
+            <i data-lucide="user-check"></i>
+            <span>Profile & Plan (₹99/mo)</span>
+          </a>
+          <a href="#admin" class="nav-item" data-view="admin">
+            <i data-lucide="shield-alert"></i>
+            <span>Admin Console</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer Badge -->
+      <div class="sidebar-footer">
+        <div class="tier-card glass-panel" id="user-tier-card">
+          <div class="tier-icon">
+            <i data-lucide="crown"></i>
+          </div>
+          <div class="tier-info">
+            <span class="tier-title">PREMIUM PLAN</span>
+            <span class="tier-sub">₹99 / month • Unlimited AI</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dimming overlay shown behind the sidebar on mobile; tap to close -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Header -->
+      <header class="top-header glass-header">
+        <div class="header-left">
+          <button id="toggle-sidebar-btn" class="icon-btn mobile-only"><i data-lucide="menu"></i></button>
+          <div class="search-box glass-input">
+            <i data-lucide="search"></i>
+            <input type="text" id="global-search" placeholder="Search resumes, job applications, interview prep or ask AI...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="stat-pill glass-pill" title="Active Streak">
+            <i data-lucide="flame" class="icon-flame"></i>
+            <span id="header-streak">5 Days</span>
+          </div>
+          
+          <div class="stat-pill glass-pill" title="Accumulated XP">
+            <i data-lucide="zap" class="icon-zap"></i>
+            <span id="header-xp">750 XP</span>
+          </div>
+
+          <!-- Quick Actions Button -->
+          <div class="dropdown">
+            <button class="btn btn-primary btn-sm" id="quick-action-trigger">
+              <i data-lucide="plus"></i>
+              <span>Quick Action</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="dropdown-menu glass-menu" id="quick-action-menu">
+              <a href="#resume" class="dropdown-item"><i data-lucide="file-text"></i> Build New Resume</a>
+              <a href="#portfolio" class="dropdown-item"><i data-lucide="globe"></i> Generate Portfolio Site</a>
+              <a href="#interview" class="dropdown-item"><i data-lucide="mic"></i> Start Mock Interview</a>
+              <a href="#ats" class="dropdown-item"><i data-lucide="file-check-2"></i> Check ATS Match</a>
+              <a href="#tracker" class="dropdown-item"><i data-lucide="plus-circle"></i> Log Application</a>
+              <a href="#chat" class="dropdown-item"><i data-lucide="message-square"></i> Ask Career AI</a>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" class="icon-btn" title="Toggle Light/Dark Theme">
+            <i data-lucide="sun" class="sun-icon"></i>
+            <i data-lucide="moon" class="moon-icon"></i>
+          </button>
+
+          <!-- User Profile Avatar -->
+          <div class="user-avatar-wrapper dropdown">
+            <div class="user-avatar" id="user-avatar-btn">
+              <span id="user-initials">AC</span>
+            </div>
+            <div class="dropdown-menu glass-menu align-right" id="user-menu">
+              <div class="user-menu-header">
+                <span class="user-menu-name" id="menu-user-name">Alex Chen</span>
+                <span class="user-menu-email" id="menu-user-email">alex.chen@university.edu</span>
+              </div>
+              <div class="divider"></div>
+              <a href="#profile" class="dropdown-item"><i data-lucide="user"></i> Account Settings</a>
+              <a href="#profile" class="dropdown-item"><i data-lucide="credit-card"></i> Subscription Plan (₹99/mo)</a>
+              <a href="#admin" class="dropdown-item"><i data-lucide="shield"></i> Admin Access</a>
+              <div class="divider"></div>
+              <button class="dropdown-item danger" id="logout-btn"><i data-lucide="log-out"></i> Log Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic View Container -->
+      <main id="app-view" class="content-body">
+        <!-- Views are rendered dynamically by JS -->
+      </main>
+
+      <!-- Production Footer -->
+      <footer style="padding: 24px 28px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); background: var(--bg-surface);">
+        <div>© 2026 <strong>CareerPilot AI</strong>. All rights reserved. Built for job seekers worldwide.</div>
+        <div style="display: flex; gap: 16px;">
+          <a href="#profile" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+          <a href="#profile" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a>
+          <a href="#profile" style="color: var(--text-muted); text-decoration: none;">Contact Support</a>
+        </div>
+      </footer>
+
+      <!-- Toast Notification Drawer -->
+      <div id="toast-container" class="toast-container"></div>
+    </div>
+  </div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-box" class="modal-box glass-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button id="modal-close-btn" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modal-body" class="modal-body">
+        <!-- Modal content injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Codebase -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
